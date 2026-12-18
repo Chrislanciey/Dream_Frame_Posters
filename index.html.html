@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dream Frame Posters — @Dream_Frame_Posters</title>
+  <style>
+    :root { --bg: #0f0f12; --card: #18181d; --text: #f4f4f6; --muted: #a1a1aa; --accent: #e11d48; --border: #27272f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { max-width: 980px; margin: 0 auto; padding: 24px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.02em; }
+    .btn { background: var(--accent); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; }
+    main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 10px; line-height: 1.1; }
+    .lead { color: var(--muted); max-width: 60ch; margin: 0 0 28px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filters button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+    .filters button.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .art { aspect-ratio: 3 / 4; border-radius: 8px; background: linear-gradient(135deg, #27272f, #111115); border: 1px solid #32323d; display: grid; place-items: center; padding: 14px; text-align: center; font-weight: 700; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .policies { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    footer { max-width: 980px; margin: 0 auto; padding: 24px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="3" y="3" width="22" height="22" rx="3" fill="none" stroke="#f4f4f6" stroke-width="2"/>
+        <rect x="8" y="8" width="12" height="12" fill="none" stroke="#e11d48" stroke-width="2"/>
+      </svg>
+      <span>Dream Frame Posters</span>
+    </div>
+    <a class="btn" href="https://www.instagram.com/Dream_Frame_Posters/" target="_blank" rel="noopener">DM @Dream_Frame_Posters</a>
+  </header>
+
+  <main>
+    <h1>Curated Walls. Zero Clutter.</h1>
+    <p class="lead">300 GSM matte unframed prints in A5, A4, A3, and 13×19—Cinema, Anime, Motorsport, Music, and Custom Collages.</p>
+
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="catalog"></div>
+
+    <section class="policies">
+      <div class="card">
+        <strong>Print Specs</strong>
+        <span class="meta">300 GSM matte paper, non-adhesive backing, optional white border. Mounting dots sold separately.</span>
+      </div>
+      <div class="card">
+        <strong>Dispatch &amp; Transit</strong>
+        <span class="meta">Printed to order; typical dispatch in 1–2 business days. Confirm your courier timelines before launch.</span>
+      </div>
+      <div class="card">
+        <strong>Damaged Parcels</strong>
+        <span class="meta">Record a continuous unboxing video and message @Dream_Frame_Posters on Instagram.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Dream Frame Posters · @Dream_Frame_Posters</span>
+    <a href="https://www.instagram.com/Dream_Frame_Posters/" style="color:inherit" target="_blank" rel="noopener">Instagram Bio Support</a>
+  </footer>
+
+  <script>
+    const items = [
+      { title: "Mix & Match A3 (10-Pack)", cat: "Packs", spec: "300 GSM Matte · A3" },
+      { title: "Wall Grid Kit (A4, 10-Pack)", cat: "Packs", spec: "300 GSM Matte · A4" },
+      { title: "Retro Cinema Split Trio", cat: "Cinema", spec: "A4 / A3 · Bordered" },
+      { title: "Apex Track Day Edition", cat: "Motorsport", spec: "A3 / 13×19 · Matte" },
+      { title: "Midnight Vinyl Study", cat: "Music", spec: "A4 / A3 · Matte" },
+      { title: "Custom Collage Pack", cat: "Custom", spec: "Your photos · DM to brief" }
+    ];
+    const cats = ["All", ...new Set(items.map(i => i.cat))];
+    let active = "All";
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("catalog");
+
+    function render() {
+      filtersEl.innerHTML = cats.map(c =>
+        `<button class="${c === active ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+      gridEl.innerHTML = items
+        .filter(i => active === "All" || i.cat === active)
+        .map(i => `
+          <article class="card">
+            <div class="art">${i.title}</div>
+            <div>
+              <div><strong>${i.title}</strong></div>
+              <div class="meta">${i.cat} · ${i.spec}</div>
+            </div>
+          </article>
+        `).join("");
+    }
+    filtersEl.addEventListener("click", e => {
+      if (e.target.dataset.cat) { active = e.target.dataset.cat; render(); }
+    });
+    render();
+  </script>
+</body>
+</html>
